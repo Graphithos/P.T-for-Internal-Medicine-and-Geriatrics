@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCQs on Constipation</title>
+    <style>
+        :root {
+            --bg-color: #f5f7fa;
+            --container-bg: white;
+            --text-color: #333;
+            --border-color: #ddd;
+            --primary-color: #3498db;
+            --header-color: #2c3e50;
+            --secondary-text: #7f8c8d;
+            --progress-bg: #ecf0f1;
+            --question-bg: #f8f9fa;
+            --option-bg: #fff;
+            --option-hover: #f1f8ff;
+            --option-selected: #d1ecf1;
+            --correct-bg: #d4edda;
+            --correct-border: #28a745;
+            --incorrect-bg: #f8d7da;
+            --incorrect-border: #dc3545;
+            --button-bg: #3498db;
+            --button-hover: #2980b9;
+            --button-disabled: #bdc3c7;
+            --restart-bg: #2ecc71;
+            --restart-hover: #27ae60;
+            --review-bg: #f39c12;
+            --review-hover: #e67e22;
+            --toggle-bg: #ecf0f1;
+            --toggle-slider: white;
+            --toggle-text: #7f8c8d;
+        }
+
+        .dark-mode {
+            --bg-color: #1a1a2e;
+            --container-bg: #16213e;
+            --text-color: #e6e6e6;
+            --border-color: #394867;
+            --primary-color: #4cc9f0;
+            --header-color: #e6e6e6;
+            --secondary-text: #a9a9a9;
+            --progress-bg: #394867;
+            --question-bg: #1f4068;
+            --option-bg: #16213e;
+            --option-hover: #1f4068;
+            --option-selected: #1f4068;
+            --correct-bg: #2d5a2d;
+            --correct-border: #4caf50;
+            --incorrect-bg: #5a2d2d;
+            --incorrect-border: #f44336;
+            --button-bg: #4cc9f0;
+            --button-hover: #3aa8d0;
+            --button-disabled: #5d6d7e;
+            --restart-bg: #2ecc71;
+            --restart-hover: #27ae60;
+            --review-bg: #f39c12;
+            --review-hover: #e67e22;
+            --toggle-bg: #394867;
+            --toggle-slider: #4cc9f0;
+            --toggle-text: #e6e6e6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+            position: relative;
+        }
+        h1 {
+            color: var(--header-color);
+            margin-bottom: 5px;
+            font-size: 24px;
+            transition: color 0.3s;
+        }
+        .author {
+            color: var(--secondary-text);
+            font-style: italic;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        .description {
+            color: var(--secondary-text);
+            margin-bottom: 20px;
+            transition: color 0.3s;
+        }
+        .theme-toggle {
+            position: absolute;
+            top: 35px;
+            right: 0;
+            display: flex;
+            align-items: center;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 120px;
+            height: 34px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--toggle-bg);
+            transition: .4s;
+            border-radius: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10px;
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--toggle-text);
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 60px;
+            left: 4px;
+            bottom: 4px;
+            background-color: var(--toggle-slider);
+            transition: .4s;
+            border-radius: 34px;
+            z-index: 1;
+        }
+        .slider-text {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+        }
+        .light-text, .dark-text {
+            transition: opacity 0.3s;
+        }
+        .dark-mode .light-text {
+            opacity: 0.5;
+        }
+        .light-text {
+            opacity: 0.5;
+        }
+        .dark-mode .dark-text {
+            opacity: 1;
+        }
+        .dark-text {
+            opacity: 0.5;
+        }
+        input:checked + .slider:before {
+            transform: translateX(52px);
+        }
+        .progress-container {
+            background: var(--progress-bg);
+            border-radius: 5px;
+            margin-bottom: 20px;
+            position: relative;
+            height: 10px;
+            transition: background-color 0.3s;
+        }
+        .progress-bar {
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.3s ease, background-color 0.3s;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: var(--header-color);
+            transition: color 0.3s;
+        }
+        .question {
+            background: var(--question-bg);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: background-color 0.3s;
+        }
+        .question-number {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .options {
+            display: grid;
+            grid-gap: 10px;
+        }
+        .option {
+            padding: 12px 15px;
+            background: var(--option-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .option:hover {
+            background: var(--option-hover);
+            border-color: var(--primary-color);
+        }
+        .option.selected {
+            background: var(--option-selected);
+            border-color: var(--primary-color);
+        }
+        .option.correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-border);
+        }
+        .option.incorrect {
+            background: var(--incorrect-bg);
+            border-color: var(--incorrect-border);
+        }
+        .feedback {
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+        }
+        .feedback.correct {
+            background: var(--correct-bg);
+            color: var(--text-color);
+            border: 1px solid var(--correct-border);
+            display: block;
+        }
+        .feedback.incorrect {
+            background: var(--incorrect-bg);
+            color: var(--text-color);
+            border: 1px solid var(--incorrect-border);
+            display: block;
+        }
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        button {
+            padding: 10px 20px;
+            background: var(--button-bg);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: var(--button-hover);
+        }
+        button:disabled {
+            background: var(--button-disabled);
+            cursor: not-allowed;
+        }
+        .results {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+        .score {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--header-color);
+        }
+        .score-value {
+            font-size: 48px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        .restart-btn {
+            margin-top: 20px;
+            background: var(--restart-bg);
+        }
+        .restart-btn:hover {
+            background: var(--restart-hover);
+        }
+        .review-btn {
+            margin-top: 20px;
+            background: var(--review-bg);
+        }
+        .review-btn:hover {
+            background: var(--review-hover);
+        }
+        .review-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--question-bg);
+            border-radius: 8px;
+            display: none;
+        }
+        .review-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--header-color);
+            text-align: center;
+        }
+        .review-question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-left: 4px solid var(--incorrect-border);
+            background: var(--container-bg);
+            border-radius: 4px;
+        }
+        .review-question-number {
+            font-weight: bold;
+            color: var(--incorrect-border);
+            margin-bottom: 8px;
+        }
+        .review-question-text {
+            margin-bottom: 10px;
+        }
+        .review-answer {
+            margin-top: 8px;
+            font-weight: bold;
+        }
+        .review-correct {
+            color: var(--correct-border);
+        }
+        .review-explanation {
+            margin-top: 5px;
+            font-style: italic;
+            color: var(--secondary-text);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MCQs on Constipation</h1>
+            <p class="author">Dr. Samy Salem</p>
+            <p class="description">Test your knowledge of constipation: definition, defecation physiology, functional subtypes, Bristol Stool Chart, Rome IV criteria, biofeedback, and physiotherapy management</p>
+            <div class="theme-toggle">
+                <label class="switch">
+                    <input type="checkbox" id="dark-mode-toggle">
+                    <span class="slider">
+                        <div class="slider-text">
+                            <span class="light-text">Light</span>
+                            <span class="dark-text">Dark</span>
+                        </div>
+                    </span>
+                </label>
+            </div>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="stats">
+            <div>Question: <span id="current-question">1</span>/<span id="total-questions">40</span></div>
+            <div>Score: <span id="score">0</span>/<span id="total-score">40</span></div>
+        </div>
+
+        <div id="quiz-container">
+            <!-- Questions will be inserted here by JavaScript -->
+        </div>
+
+        <div class="navigation">
+            <button id="prev-btn" disabled>Previous</button>
+            <button id="next-btn">Next</button>
+        </div>
+
+        <div id="results" class="results">
+            <div class="score">Your Score: <span class="score-value" id="final-score">0</span>/40</div>
+            <p id="performance-message"></p>
+            <button class="restart-btn" id="restart-btn">Restart Quiz</button>
+            <button class="review-btn" id="review-btn">Review Incorrect Answers</button>
+        </div>
+
+        <div id="review-section" class="review-section">
+            <h2 class="review-title">Questions Answered Incorrectly</h2>
+            <div id="incorrect-questions-list"></div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data extracted from 7. Constipation (MCQs).pdf
+        const originalQuizData = [
+            {
+                question: "What is the definition of constipation?",
+                options: [
+                    "A bowel disorder characterized by difficult, infrequent, or incomplete defecation",
+                    "A bowel disorder characterized by frequent loose stools",
+                    "A bowel disorder characterized by abdominal pain only",
+                    "A bowel disorder characterized by rectal bleeding"
+                ],
+                answer: 0
+            },
+            {
+                question: "Which of the following is a common feature of constipation?",
+                options: [
+                    "Loose watery stool",
+                    "Hard/lumpy stool and excessive straining",
+                    "Increased bowel frequency",
+                    "Fecal urgency"
+                ],
+                answer: 1
+            },
+            {
+                question: "During the basal phase of normal defecation, what is the anorectal angle?",
+                options: [
+                    "~170°",
+                    "~90°",
+                    "~120°",
+                    "~45°"
+                ],
+                answer: 1
+            },
+            {
+                question: "What triggers the rectoanal inhibitory reflex (RAIR) during the pre-expulsive phase?",
+                options: [
+                    "Valsalva maneuver",
+                    "Pelvic floor contraction",
+                    "Abdominal massage",
+                    "Rectal distension"
+                ],
+                answer: 3
+            },
+            {
+                question: "What is the function of the rectoanal inhibitory reflex (RAIR)?",
+                options: [
+                    "Temporary internal sphincter relaxation for content sampling",
+                    "Permanent external sphincter contraction",
+                    "Increased rectal contraction",
+                    "Closure of the anorectal angle"
+                ],
+                answer: 0
+            },
+            {
+                question: "During the expulsive phase of defecation, what is the anorectal angle?",
+                options: [
+                    "~90°",
+                    "~120°",
+                    "~170°",
+                    "~45°"
+                ],
+                answer: 2
+            },
+            {
+                question: "Which of the following is a subtype of primary (functional) constipation?",
+                options: [
+                    "Colorectal malignancy",
+                    "Slow Transit Constipation",
+                    "Hypothyroidism",
+                    "Parkinson's disease"
+                ],
+                answer: 1
+            },
+            {
+                question: "Which of the following is a cause of secondary (organic) constipation?",
+                options: [
+                    "Normal Transit Constipation",
+                    "Slow Transit Constipation",
+                    "Dyssynergic Defecation",
+                    "Hypothyroidism"
+                ],
+                answer: 3
+            },
+            {
+                question: "Which medication is associated with secondary constipation?",
+                options: [
+                    "Opioids",
+                    "Antibiotics",
+                    "Antihistamines",
+                    "Diuretics"
+                ],
+                answer: 0
+            },
+            {
+                question: "What is the pathophysiology of Normal Transit Constipation (NTC)?",
+                options: [
+                    "Marked reduction in HAPCs",
+                    "Colonic transit time and frequency are objectively normal; issues stem from visceral hypersensitivity or altered rectal perception",
+                    "Paradoxical contraction of puborectalis",
+                    "Depletion of interstitial cells of Cajal"
+                ],
+                answer: 1
+            },
+            {
+                question: "What percentage of functional constipation cases does Normal Transit Constipation account for?",
+                options: [
+                    "~20–30%",
+                    "~55–60%",
+                    "~70–80%",
+                    "~90–95%"
+                ],
+                answer: 1
+            },
+            {
+                question: "What is the pathophysiology of Slow Transit Constipation (STC)?",
+                options: [
+                    "Normal colonic transit",
+                    "Marked reduction in HAPCs, depletion of interstitial cells of Cajal, and ENS abnormalities",
+                    "Paradoxical contraction of puborectalis",
+                    "Visceral hypersensitivity"
+                ],
+                answer: 1
+            },
+            {
+                question: "Slow Transit Constipation is predominantly seen in:",
+                options: [
+                    "Elderly males",
+                    "Children",
+                    "Middle-aged males",
+                    "Young females"
+                ],
+                answer: 3
+            },
+            {
+                question: "What is the pathophysiology of Dyssynergic Defecation?",
+                options: [
+                    "Normal colonic transit",
+                    "Marked reduction in HAPCs",
+                    "Paradoxical contraction or failure to relax the puborectalis muscle and external anal sphincter during defecation",
+                    "Visceral hypersensitivity"
+                ],
+                answer: 2
+            },
+            {
+                question: "What is a hallmark sign of dyssynergic defecation?",
+                options: [
+                    "Diarrhea",
+                    "Sensation of anal blockage and reliance on digitations/splinting",
+                    "Increased bowel frequency",
+                    "Fecal incontinence"
+                ],
+                answer: 1
+            },
+            {
+                question: "On the Bristol Stool Chart, what does Type 1 represent?",
+                options: [
+                    "Sausage-shaped, smooth and soft",
+                    "Hard, separate pellet-like lumps (Constipation)",
+                    "Lumpy, sausage-shaped stool (Constipation)",
+                    "Entirely liquid"
+                ],
+                answer: 1
+            },
+            {
+                question: "On the Bristol Stool Chart, what does Type 4 represent?",
+                options: [
+                    "Hard, separate pellet-like lumps",
+                    "Lumpy, sausage-shaped stool",
+                    "Sausage-shaped, smooth and soft (Healthy)",
+                    "Entirely liquid"
+                ],
+                answer: 2
+            },
+            {
+                question: "On the Bristol Stool Chart, what does Type 7 represent?",
+                options: [
+                    "Hard, separate pellet-like lumps",
+                    "Sausage-shaped with cracks",
+                    "Soft blobs that pass easily",
+                    "Entirely liquid; no solid pieces (Diarrhea)"
+                ],
+                answer: 3
+            },
+            {
+                question: "According to Rome IV criteria, how many spontaneous bowel movements per week indicate constipation?",
+                options: [
+                    "Fewer than 5",
+                    "Fewer than 3",
+                    "Fewer than 7",
+                    "Fewer than 10"
+                ],
+                answer: 1
+            },
+            {
+                question: "According to Rome IV criteria, symptoms must be present for at least how long before diagnosis?",
+                options: [
+                    "1 month",
+                    "3 months with symptom onset ≥6 months prior",
+                    "6 months with symptom onset ≥3 months prior",
+                    "12 months"
+                ],
+                answer: 1
+            },
+            {
+                question: "What is the gold standard treatment for pelvic floor dyssynergia?",
+                options: [
+                    "Biofeedback therapy",
+                    "Laxatives",
+                    "Electrical stimulation",
+                    "Surgery"
+                ],
+                answer: 0
+            },
+            {
+                question: "What is the goal of instrumental biofeedback (EMG & HRAM)?",
+                options: [
+                    "To increase pelvic floor tone",
+                    "To train the patient to properly coordinate abdominal propulsion while fully relaxing the pelvic floor",
+                    "To strengthen the external anal sphincter",
+                    "To increase rectal volume"
+                ],
+                answer: 1
+            },
+            {
+                question: "What is the purpose of balloon expulsion training?",
+                options: [
+                    "To practice and confirm correct expulsion mechanics on a commode",
+                    "To strengthen pelvic floor muscles",
+                    "To increase rectal sensation",
+                    "To reduce abdominal pain"
+                ],
+                answer: 0
+            },
+            {
+                question: "What is the normal expulsion time for balloon expulsion training?",
+                options: [
+                    "<30 seconds",
+                    "<60 seconds",
+                    "<120 seconds",
+                    "<180 seconds"
+                ],
+                answer: 1
+            },
+            {
+                question: "Which type of electrical stimulation is used mainly for pelvic pain relief and relaxation?",
+                options: [
+                    "NMES",
+                    "HRAM",
+                    "TENS and Interferential",
+                    "EMG"
+                ],
+                answer: 2
+            },
+            {
+                question: "What is the purpose of pelvic floor down-training (\"Reverse Kegels\")?",
+                options: [
+                    "To strengthen pelvic floor muscles",
+                    "To focus on proprioception, conscious release, and eccentric elongation of the pelvic floor",
+                    "To increase pelvic floor tone",
+                    "To treat rectocele"
+                ],
+                answer: 1
+            },
+            {
+                question: "In which condition are standard Kegel contractions strictly contraindicated?",
+                options: [
+                    "Dyssynergic hypertonicity",
+                    "Weak pelvic floor",
+                    "Rectocele",
+                    "Pelvic organ prolapse"
+                ],
+                answer: 0
+            },
+            {
+                question: "What is the purpose of the \"I\" stroke in abdominal massage?",
+                options: [
+                    "To massage downward along the left side (descending to sigmoid colon) to soften stool and clear the exit pathway",
+                    "To massage right-to-left along the transverse colon",
+                    "To massage upward along the ascending colon",
+                    "To massage the entire abdomen"
+                ],
+                answer: 0
+            },
+            {
+                question: "When is the best time to perform abdominal massage?",
+                options: [
+                    "Before breakfast",
+                    "30–45 minutes post-meal (especially breakfast)",
+                    "At bedtime",
+                    "Before exercise"
+                ],
+                answer: 1
+            },
+            {
+                question: "What is the recommended duration of aerobic activity for colonic motility?",
+                options: [
+                    "5–10 mins/day",
+                    "20–30 mins/day",
+                    "60–90 mins/day",
+                    "2 hours/day"
+                ],
+                answer: 1
+            },
+            {
+                question: "What is the purpose of using a footstool during toileting?",
+                options: [
+                    "To increase hip flexion to ~35° and relax the puborectalis muscle",
+                    "To increase intra-abdominal pressure",
+                    "To strengthen pelvic floor muscles",
+                    "To reduce rectal sensation"
+                ],
+                answer: 0
+            },
+            {
+                question: "What is the \"Brace and Bulge\" technique?",
+                options: [
+                    "A closed-glottis Valsalva straining technique",
+                    "A pelvic floor strengthening exercise",
+                    "A breathing exercise for relaxation only",
+                    "An open-glottis expulsion technique that replaces harmful straining"
+                ],
+                answer: 3
+            },
+            {
+                question: "What is the recommended daily dietary fiber intake for constipation?",
+                options: [
+                    "10–15 g/day",
+                    "25–30 g/day",
+                    "40–50 g/day",
+                    "60–70 g/day"
+                ],
+                answer: 1
+            },
+            {
+                question: "What is the recommended daily fluid intake for constipation?",
+                options: [
+                    "0.5–1 Liter",
+                    "1.5–2 Liters",
+                    "3–4 Liters",
+                    "5–6 Liters"
+                ],
+                answer: 1
+            },
+            {
+                question: "Which type of fiber absorbs water to form a gel, softening stool and improving consistency?",
+                options: [
+                    "Insoluble fiber",
+                    "Crude fiber",
+                    "Dietary fiber",
+                    "Soluble fiber"
+                ],
+                answer: 3
+            },
+            {
+                question: "In which condition can excessive insoluble fiber exacerbate bloating and abdominal pain?",
+                options: [
+                    "Pelvic Floor Dyssynergia or severe Slow Transit Constipation",
+                    "Normal Transit Constipation",
+                    "Diarrhea",
+                    "Irritable bowel syndrome with diarrhea"
+                ],
+                answer: 0
+            },
+            {
+                question: "Which acupoint is the primary point for regulating intestinal function and relieving distension?",
+                options: [
+                    "Zusanli (ST36)",
+                    "Tianshu (ST25)",
+                    "Shangjuxu (ST37)",
+                    "Neiguan (PC6)"
+                ],
+                answer: 1
+            },
+            {
+                question: "What is the mechanism of action of acupuncture for constipation?",
+                options: [
+                    "Direct stimulation of colonic smooth muscle",
+                    "Increases fluid absorption in the colon",
+                    "Stimulates somatic afferent nerves, modulating the autonomic nervous system to promote colonic peristalsis",
+                    "Decreases parasympathetic vagal tone"
+                ],
+                answer: 2
+            },
+            {
+                question: "Which of the following is a red flag requiring medical referral in constipation?",
+                options: [
+                    "Hard stool",
+                    "Straining",
+                    "Rectal bleeding",
+                    "Infrequent bowel movements"
+                ],
+                answer: 2
+            },
+            {
+                question: "Which of the following is a red flag requiring medical referral in constipation?",
+                options: [
+                    "Unexplained weight loss",
+                    "Bloating",
+                    "Hard stool",
+                    "Straining"
+                ],
+                answer: 0
+            }
+        ];
+
+        // Function to shuffle an array (Fisher-Yates algorithm)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Function to create a randomized version of the quiz data
+        function createRandomizedQuizData() {
+            const randomizedData = [];
+            
+            originalQuizData.forEach(question => {
+                // Create a copy of the original question
+                const randomizedQuestion = {
+                    question: question.question,
+                    options: [...question.options], // Copy options array
+                    originalAnswer: question.answer, // Store original answer index
+                    explanation: question.explanation
+                };
+                
+                // Create an array of indices [0, 1, 2, 3]
+                const indices = [0, 1, 2, 3];
+                
+                // Shuffle the indices
+                shuffleArray(indices);
+                
+                // Create a new options array with shuffled order
+                const shuffledOptions = indices.map(index => question.options[index]);
+                
+                // Find the new position of the correct answer
+                const newAnswerIndex = indices.indexOf(question.answer);
+                
+                // Update the question with shuffled options and new answer
+                randomizedQuestion.options = shuffledOptions;
+                randomizedQuestion.answer = newAnswerIndex;
+                
+                randomizedData.push(randomizedQuestion);
+            });
+            
+            return randomizedData;
+        }
+
+        // Create randomized quiz data
+        let quizData = createRandomizedQuizData();
+
+        // Quiz state variables
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let incorrectQuestions = [];
+
+        // DOM elements
+        const quizContainer = document.getElementById('quiz-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const currentQuestionEl = document.getElementById('current-question');
+        const totalQuestionsEl = document.getElementById('total-questions');
+        const scoreEl = document.getElementById('score');
+        const totalScoreEl = document.getElementById('total-score');
+        const resultsContainer = document.getElementById('results');
+        const finalScoreEl = document.getElementById('final-score');
+        const performanceMessageEl = document.getElementById('performance-message');
+        const restartBtn = document.getElementById('restart-btn');
+        const reviewBtn = document.getElementById('review-btn');
+        const reviewSection = document.getElementById('review-section');
+        const incorrectQuestionsList = document.getElementById('incorrect-questions-list');
+        const darkModeToggle = document.getElementById('dark-mode-toggle');
+        const lightText = document.querySelector('.light-text');
+        const darkText = document.querySelector('.dark-text');
+
+        // Initialize quiz
+        function initQuiz() {
+            totalQuestionsEl.textContent = quizData.length;
+            totalScoreEl.textContent = quizData.length;
+            showQuestion();
+            updateProgressBar();
+            
+            // Initialize dark mode based on system preference
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.body.classList.add('dark-mode');
+                darkModeToggle.checked = true;
+                updateToggleText(true);
+            } else {
+                updateToggleText(false);
+            }
+            
+            // Event listeners
+            prevBtn.addEventListener('click', showPreviousQuestion);
+            nextBtn.addEventListener('click', showNextQuestion);
+            restartBtn.addEventListener('click', restartQuiz);
+            reviewBtn.addEventListener('click', showIncorrectQuestions);
+            darkModeToggle.addEventListener('change', toggleDarkMode);
+        }
+
+        // Toggle dark mode
+        function toggleDarkMode() {
+            const isDarkMode = darkModeToggle.checked;
+            document.body.classList.toggle('dark-mode', isDarkMode);
+            updateToggleText(isDarkMode);
+        }
+
+        // Update toggle text opacity
+        function updateToggleText(isDarkMode) {
+            if (isDarkMode) {
+                lightText.style.opacity = '0.5';
+                darkText.style.opacity = '1';
+            } else {
+                lightText.style.opacity = '1';
+                darkText.style.opacity = '0.5';
+            }
+        }
+
+        // Show current question
+        function showQuestion() {
+            currentQuestionEl.textContent = currentQuestion + 1;
+            scoreEl.textContent = score;
+            
+            const question = quizData[currentQuestion];
+            let optionsHTML = '';
+            
+            question.options.forEach((option, index) => {
+                let optionClass = 'option';
+                if (userAnswers[currentQuestion] === index) {
+                    optionClass += ' selected';
+                    if (index === question.answer) {
+                        optionClass += ' correct';
+                    } else {
+                        optionClass += ' incorrect';
+                    }
+                }
+                
+                optionsHTML += `
+                    <div class="${optionClass}" data-index="${index}">
+                        ${String.fromCharCode(65 + index)}) ${option}
+                    </div>
+                `;
+            });
+            
+            let feedbackHTML = '';
+            if (userAnswers[currentQuestion] !== null) {
+                const isCorrect = userAnswers[currentQuestion] === question.answer;
+                const correctLetter = String.fromCharCode(65 + question.answer);
+                const correctAnswerText = question.options[question.answer];
+                
+                feedbackHTML = `
+                    <div class="feedback ${isCorrect ? 'correct' : 'incorrect'}">
+                        ${isCorrect ? '✓ Correct!' : '✗ Incorrect!'} 
+                        ${!isCorrect ? `Correct answer: ${correctLetter}) ${correctAnswerText}` : ''}
+                        ${question.explanation ? `<br><br>Explanation: ${question.explanation}` : ''}
+                    </div>
+                `;
+            }
+            
+            quizContainer.innerHTML = `
+                <div class="question">
+                    <div class="question-number">Question ${currentQuestion + 1}/${quizData.length}</div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options">${optionsHTML}</div>
+                    ${feedbackHTML}
+                </div>
+            `;
+            
+            // Add event listeners to options
+            const optionElements = quizContainer.querySelectorAll('.option');
+            optionElements.forEach(option => {
+                option.addEventListener('click', selectOption);
+            });
+            
+            // Update navigation buttons
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.textContent = currentQuestion === quizData.length - 1 ? 'Finish Quiz' : 'Next';
+        }
+
+        // Select an option
+        function selectOption(e) {
+            if (userAnswers[currentQuestion] !== null) return; // Already answered
+            
+            const selectedOption = e.currentTarget;
+            const selectedIndex = parseInt(selectedOption.dataset.index);
+            
+            userAnswers[currentQuestion] = selectedIndex;
+            
+            // Check if answer is correct
+            if (selectedIndex === quizData[currentQuestion].answer) {
+                score++;
+                scoreEl.textContent = score;
+            } else {
+                // Add to incorrect questions list
+                incorrectQuestions.push({
+                    question: quizData[currentQuestion].question,
+                    userAnswer: selectedIndex,
+                    correctAnswer: quizData[currentQuestion].answer,
+                    options: quizData[currentQuestion].options,
+                    explanation: quizData[currentQuestion].explanation,
+                    questionNumber: currentQuestion + 1
+                });
+            }
+            
+            showQuestion();
+            updateProgressBar();
+        }
+
+        // Show next question
+        function showNextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Show previous question
+        function showPreviousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        // Update progress bar
+        function updateProgressBar() {
+            const progress = ((currentQuestion + 1) / quizData.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        // Show results
+        function showResults() {
+            quizContainer.style.display = 'none';
+            document.querySelector('.navigation').style.display = 'none';
+            document.querySelector('.progress-container').style.display = 'none';
+            document.querySelector('.stats').style.display = 'none';
+            
+            finalScoreEl.textContent = score;
+            
+            // Performance message
+            const percentage = (score / quizData.length) * 100;
+            let message = '';
+            if (percentage >= 80) {
+                message = 'Excellent! You have a strong understanding of constipation.';
+            } else if (percentage >= 60) {
+                message = 'Good job! You have a solid grasp of the material.';
+            } else if (percentage >= 40) {
+                message = 'Not bad! Review the material and try again.';
+            } else {
+                message = 'Keep studying! Review the lecture and try again.';
+            }
+            
+            performanceMessageEl.textContent = message;
+            resultsContainer.style.display = 'block';
+            
+            // Show review button only if there are incorrect answers
+            if (incorrectQuestions.length > 0) {
+                reviewBtn.style.display = 'inline-block';
+            } else {
+                reviewBtn.style.display = 'none';
+            }
+        }
+
+        // Show incorrect questions
+        function showIncorrectQuestions() {
+            resultsContainer.style.display = 'none';
+            reviewSection.style.display = 'block';
+            
+            let incorrectHTML = '';
+            incorrectQuestions.forEach((item, index) => {
+                const correctLetter = String.fromCharCode(65 + item.correctAnswer);
+                const userLetter = String.fromCharCode(65 + item.userAnswer);
+                
+                incorrectHTML += `
+                    <div class="review-question">
+                        <div class="review-question-number">Question ${item.questionNumber}</div>
+                        <div class="review-question-text">${item.question}</div>
+                        <div>Your answer: ${userLetter}) ${item.options[item.userAnswer]}</div>
+                        <div class="review-answer review-correct">Correct answer: ${correctLetter}) ${item.options[item.correctAnswer]}</div>
+                        ${item.explanation ? `<div class="review-explanation">${item.explanation}</div>` : ''}
+                    </div>
+                `;
+            });
+            
+            incorrectQuestionsList.innerHTML = incorrectHTML;
+        }
+
+        // Restart quiz
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            incorrectQuestions = [];
+            
+            // Re-randomize the quiz data when restarting
+            quizData = createRandomizedQuizData();
+            
+            quizContainer.style.display = 'block';
+            document.querySelector('.navigation').style.display = 'flex';
+            document.querySelector('.progress-container').style.display = 'block';
+            document.querySelector('.stats').style.display = 'flex';
+            resultsContainer.style.display = 'none';
+            reviewSection.style.display = 'none';
+            
+            showQuestion();
+            updateProgressBar();
+        }
+
+        // Initialize the quiz when the page loads
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>
